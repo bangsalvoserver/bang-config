@@ -1,0 +1,39 @@
+name: Deploy bot info
+
+on:
+  push:
+    branches:
+      - master
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: self-hosted
+    timeout-minutes: 5
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Copy files
+      shell: bash
+      env:
+        TARGET: ${{ vars.BOT_INFO_DIR || '/etc/bangserver' }}
+      run: |
+        set -euo pipefail
+        sudo install -d -m 755 "$TARGET" "$TARGET/bot_propics"
+
+        # copy to a temporary file and rename, so the server never reads a partial file
+        publish() {
+          sudo install -m 644 "$1" "$TARGET/$1.tmp"
+          sudo mv -f "$TARGET/$1.tmp" "$TARGET/$1"
+        }
+
+        for file in bot_propics/*.png; do
+          publish "$file"
+        done
+
+        # last: its new modification time triggers the reload
+        publish bot_info.json
+
+        for file in "$TARGET"/bot_propics/*.png; do
+          [ -f "bot_propics/$(basename "$file")" ] || sudo rm -f -- "$file"
+        done
