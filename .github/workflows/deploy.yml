@@ -1,9 +1,9 @@
-name: Deploy bot info
+name: Deploy bang configuration
 
 on:
   push:
     branches:
-      - master
+      - release
   workflow_dispatch:
 
 jobs:
@@ -16,7 +16,7 @@ jobs:
     - name: Copy files
       shell: bash
       env:
-        TARGET: ${{ vars.BOT_INFO_DIR || '/etc/bangserver' }}
+        TARGET: ${{ vars.BANG_CONFIG_DIR || '/etc/bangserver' }}
       run: |
         set -euo pipefail
         sudo install -d -m 755 "$TARGET" "$TARGET/bot_propics"
@@ -32,7 +32,7 @@ jobs:
         done
 
         # last: its new modification time triggers the reload
-        publish bot_info.json
+        publish bang_config.json
 
         for file in "$TARGET"/bot_propics/*.png; do
           [ -f "bot_propics/$(basename "$file")" ] || sudo rm -f -- "$file"

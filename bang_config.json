@@ -1,0 +1,55 @@
+{
+  "logging_level": "debug",
+
+  "manager": {
+    "lobby_lifetime": 600,
+    
+    "bot_names": [
+      "Salvo",
+      "Chris",
+      "Lorena",
+      "Ismaele",
+      "Riccardo",
+      "Davide",
+      "Lela",
+      "Will",
+      "Sam",
+      "Ignazio",
+      "Michele",
+      "Jack",
+      "Ale",
+      "Martina",
+      "Erica",
+      "Matteo",
+      "Valeria",
+      "Manuel"
+    ],
+
+    "bot_propics": [
+      "bot_propics/bot_icon_1.png",
+      "bot_propics/bot_icon_2.png",
+      "bot_propics/bot_icon_3.png",
+      "bot_propics/bot_icon_4.png",
+      "bot_propics/bot_icon_5.png",
+      "bot_propics/bot_icon_6.png",
+      "bot_propics/bot_icon_7.png",
+      "bot_propics/bot_icon_8.png",
+      "bot_propics/bot_icon_9.png",
+      "bot_propics/bot_icon_10.png",
+      "bot_propics/bot_icon_11.png",
+      "bot_propics/bot_icon_12.png"
+    ]
+  },
+
+  "tracking_file": "/home/ubuntu/bang/tracking/bang_tracking.db",
+  "games_db_file": "/home/ubuntu/bang/tracking/bang_games.db",
+  "games_lib_path": "/usr/local/lib/bangserver/games",
+
+  "net": {
+    "port": 443,
+    "reuse_addr": true,
+    "enable_tls": true,
+    "certificate_file": "/home/ubuntu/bang/cert/cert.pem",
+    "private_key_file": "/home/ubuntu/bang/cert/cert-priv.pem"
+  }
+}
