@@ -42,8 +42,11 @@
   },
 
   "tracking_file": "/home/ubuntu/bang/tracking/bang_tracking.db",
-  "games_db_file": "/home/ubuntu/bang/tracking/bang_games.db",
-  "games_lib_path": "/usr/local/lib/bangserver/games",
+
+  "loader": {
+    "games_lib_path": "/usr/local/lib/bangserver/games",
+    "games_db_file": "/home/ubuntu/bang/tracking/bang_games.db"
+  },
 
   "net": {
     "port": 443,
